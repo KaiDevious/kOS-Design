@@ -41,6 +41,37 @@ class ThemeRegistryTests(unittest.TestCase):
                 for value in theme["colors"].values():
                     self.assertRegex(value, r"^#[0-9A-Fa-f]{6}$")
 
+
+    @staticmethod
+    def _relative_luminance(color):
+        channels = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+        linear = [
+            value / 12.92 if value <= 0.04045
+            else ((value + 0.055) / 1.055) ** 2.4
+            for value in channels
+        ]
+        return sum(value * weight for value, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+    @classmethod
+    def _contrast_ratio(cls, first, second):
+        high, low = sorted(
+            (cls._relative_luminance(first), cls._relative_luminance(second)),
+            reverse=True,
+        )
+        return (high + 0.05) / (low + 0.05)
+
+    def test_foreground_and_muted_text_meet_wcag_aa_contrast(self):
+        for theme_id, theme in self.registry["themes"].items():
+            with self.subTest(theme=theme_id):
+                colors = theme["colors"]
+                for text_token in ("foreground", "muted"):
+                    for surface_token in ("background", "surface"):
+                        self.assertGreaterEqual(
+                            self._contrast_ratio(colors[text_token], colors[surface_token]),
+                            4.5,
+                            f"{theme_id}: {text_token} on {surface_token} is below 4.5:1",
+                        )
+
     def test_liquid_glass_requires_accessibility_fallbacks(self):
         effects = self.registry["themes"]["liquid-glass"]["effects"]
         self.assertTrue(effects["opaqueFallbackRequired"])
