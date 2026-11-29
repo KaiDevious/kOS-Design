@@ -1,5 +1,5 @@
 {
-  "$schema": "../schemas/themes.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schemaVersion": "0.1.0",
   "status": "draft",
   "brand": "kOS",
@@ -83,5 +83,6 @@
     "Dark values are reference values from the existing kOS website and require verification against current source assets.",
     "Light, Lamplight, and Liquid Glass color values are provisional starting points, not approved final brand values.",
     "Only the four listed themes are official."
-  ]
+  ],
+  "$comment": "Validate this registry against ../schemas/themes.schema.json."
 }
