@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kaidevious.github.io/kOS-Design/schemas/themes.schema.json",
+  "$id": "https://raw.githubusercontent.com/KaiDevious/kOS-Design/main/schemas/themes.schema.json",
   "title": "kOS Theme Registry",
   "description": "Registry for the four official kOS themes and shared accent families.",
   "type": "object",
