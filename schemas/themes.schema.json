@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/KaiDevious/kOS-Design/main/schemas/themes.schema.json",
+  "title": "kOS Theme Registry",
+  "description": "Registry for the four official kOS themes and shared accent families.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "status",
+    "brand",
+    "themes",
+    "accentFamilies",
+    "notes"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "stable"
+      ]
+    },
+    "brand": {
+      "const": "kOS"
+    },
+    "themes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dark",
+        "light",
+        "lamplight",
+        "liquid-glass"
+      ],
+      "properties": {
+        "dark": {
+          "$ref": "#/$defs/darkTheme"
+        },
+        "light": {
+          "$ref": "#/$defs/lightTheme"
+        },
+        "lamplight": {
+          "$ref": "#/$defs/lamplightTheme"
+        },
+        "liquid-glass": {
+          "$ref": "#/$defs/liquidGlassTheme"
+        }
+      }
+    },
+    "accentFamilies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "amber",
+          "slate",
+          "blue",
+          "green",
+          "purple",
+          "red"
+        ]
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "$comment": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "background",
+        "surface",
+        "border",
+        "foreground",
+        "muted",
+        "accent",
+        "accentSoft",
+        "accentDeep"
+      ],
+      "properties": {
+        "background": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "surface": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "border": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "foreground": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "muted": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "accent": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "accentSoft": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "accentDeep": {
+          "$ref": "#/$defs/hexColor"
+        }
+      }
+    },
+    "themeBase": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "status",
+        "colors"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "reference",
+            "provisional",
+            "approved"
+          ]
+        },
+        "colors": {
+          "$ref": "#/$defs/colors"
+        }
+      }
+    },
+    "darkTheme": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/themeBase"
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "dark"
+            },
+            "name": {
+              "const": "Dark"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "lightTheme": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/themeBase"
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "light"
+            },
+            "name": {
+              "const": "Light"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "lamplightTheme": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/themeBase"
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "lamplight"
+            },
+            "name": {
+              "const": "Lamplight"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "liquidGlassTheme": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/themeBase"
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "liquid-glass"
+            },
+            "name": {
+              "const": "Liquid Glass"
+            },
+            "effects": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "translucency",
+                "blur",
+                "opaqueFallbackRequired",
+                "reducedTransparencyFallbackRequired"
+              ],
+              "properties": {
+                "translucency": {
+                  "type": "boolean"
+                },
+                "blur": {
+                  "type": "boolean"
+                },
+                "opaqueFallbackRequired": {
+                  "const": true
+                },
+                "reducedTransparencyFallbackRequired": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

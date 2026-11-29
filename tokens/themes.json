@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": "0.1.0",
+  "status": "draft",
+  "brand": "kOS",
+  "themes": {
+    "dark": {
+      "id": "dark",
+      "name": "Dark",
+      "status": "reference",
+      "colors": {
+        "background": "#040507",
+        "surface": "#090C11",
+        "border": "#161C26",
+        "foreground": "#CDD6E1",
+        "muted": "#76839A",
+        "accent": "#2C62CF",
+        "accentSoft": "#86C8FF",
+        "accentDeep": "#16306E"
+      }
+    },
+    "light": {
+      "id": "light",
+      "name": "Light",
+      "status": "provisional",
+      "colors": {
+        "background": "#F7F9FC",
+        "surface": "#FFFFFF",
+        "border": "#DCE3EC",
+        "foreground": "#172033",
+        "muted": "#5F6B7D",
+        "accent": "#2C62CF",
+        "accentSoft": "#DCEBFF",
+        "accentDeep": "#16306E"
+      }
+    },
+    "lamplight": {
+      "id": "lamplight",
+      "name": "Lamplight",
+      "status": "provisional",
+      "colors": {
+        "background": "#17120D",
+        "surface": "#211A12",
+        "border": "#493522",
+        "foreground": "#F4E8D5",
+        "muted": "#B9A58A",
+        "accent": "#D99A36",
+        "accentSoft": "#F4D39A",
+        "accentDeep": "#80501D"
+      }
+    },
+    "liquid-glass": {
+      "id": "liquid-glass",
+      "name": "Liquid Glass",
+      "status": "provisional",
+      "effects": {
+        "translucency": true,
+        "blur": true,
+        "opaqueFallbackRequired": true,
+        "reducedTransparencyFallbackRequired": true
+      },
+      "colors": {
+        "background": "#080D16",
+        "surface": "#121B2A",
+        "border": "#34445B",
+        "foreground": "#E7EFFA",
+        "muted": "#A0B0C5",
+        "accent": "#86C8FF",
+        "accentSoft": "#C5E5FF",
+        "accentDeep": "#2C62CF"
+      }
+    }
+  },
+  "accentFamilies": [
+    "amber",
+    "slate",
+    "blue",
+    "green",
+    "purple",
+    "red"
+  ],
+  "notes": [
+    "Dark values are reference values from the existing kOS website and require verification against current source assets.",
+    "Light, Lamplight, and Liquid Glass color values are provisional starting points, not approved final brand values.",
+    "Only the four listed themes are official."
+  ],
+  "$comment": "Validate this registry against ../schemas/themes.schema.json."
+}
